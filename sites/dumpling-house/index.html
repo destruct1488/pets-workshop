@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumpling House — Take a taste</title>
+<meta name="description" content="Dumpling House: ручная лепка, свежие ингредиенты, жизнь бывает вкусной.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f3ee;--ink:#1d1a17;--mute:#6b645c;--chili:#e8501c;--basil:#3f7d3a;--tomato:#c8281e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.65;overflow-x:hidden;
+ background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--chili);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,5vw,72px)}
+.logo{font:700 24px "Playfair Display";letter-spacing:.02em}
+nav{display:flex;gap:34px;font-size:15px}
+nav a{cursor:pointer;padding:8px 0;border-bottom:1px solid transparent;transition:border-color .2s}nav a:hover{border-color:var(--ink)}
+.btn{display:inline-block;cursor:pointer;background:var(--chili);color:#fff;font:700 15px Manrope,sans-serif;padding:15px 34px;border-radius:3px;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 20px #e8501c40}
+.btn:hover{transform:translateY(-2px);background:#cf4413;box-shadow:0 12px 28px #e8501c55}
+.hero{position:relative;overflow-x:clip;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;min-height:80vh;padding:20px clamp(20px,5vw,72px) 80px;gap:20px}
+.hero h1{font:600 clamp(44px,6.5vw,92px)/1.02 "Playfair Display";letter-spacing:-.01em;margin-bottom:22px}
+.hero h1 em{color:var(--chili)}
+.hero p{color:var(--mute);max-width:36ch;margin-bottom:34px;font-size:18px}
+.plate{position:relative;aspect-ratio:1;max-width:620px;justify-self:center;width:100%}
+.bowl{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#efe9df 60%,#d9d0c2);box-shadow:0 40px 60px #00000026,inset 0 -8px 20px #0000001a,inset 0 4px 10px #fff}
+.bowl::after{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#faf6ef,#e9e1d4);box-shadow:inset 0 6px 14px #0000001f}
+.dumpling{position:absolute;width:23%;aspect-ratio:1.5;background:radial-gradient(ellipse at 40% 30%,#fffdf8,#efe4d0 70%,#d9c9ac);border-radius:50% 50% 46% 46%/70% 70% 40% 40%;box-shadow:0 8px 12px #0003,inset 0 -5px 8px #0000001a;z-index:2;animation:bob 5s ease-in-out infinite}
+.dumpling::before{content:"";position:absolute;left:8%;right:8%;top:6%;height:26%;border-radius:50%;background:repeating-linear-gradient(90deg,#d6c4a2 0 3px,transparent 3px 9px);opacity:.7}
+.d1{left:30%;top:34%;rotate:-14deg}.d2{left:47%;top:30%;rotate:8deg;animation-delay:-1.4s}.d3{left:38%;top:50%;rotate:-4deg;animation-delay:-2.6s}.d4{left:55%;top:48%;rotate:18deg;animation-delay:-3.5s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.sticks{position:absolute;z-index:3;right:6%;top:2%;width:46%;height:46%}
+.sticks i{position:absolute;height:5px;width:100%;background:linear-gradient(90deg,#d9a35c,#8a5320);border-radius:3px;box-shadow:0 3px 5px #0003;transform-origin:right}
+.sticks i:nth-child(1){top:52%;rotate:28deg}.sticks i:nth-child(2){top:62%;rotate:34deg}
+.sauce{position:absolute;z-index:3;left:2%;bottom:6%;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8482f,var(--tomato) 55%,#7e1008);box-shadow:0 14px 24px #0004,inset 0 0 0 7px #fff,inset 0 0 0 9px #e5ddd0}
+.leaf{position:absolute;z-index:4;width:7%;aspect-ratio:1;background:radial-gradient(circle at 30% 30%,#74b569,var(--basil));border-radius:0 100% 0 100%;box-shadow:0 3px 5px #0003}
+.l1{left:12%;bottom:30%;rotate:20deg}.l2{left:20%;bottom:26%;rotate:-40deg;width:5%}.l3{right:14%;top:28%;rotate:60deg}
+.seed{position:absolute;z-index:4;width:1.6%;aspect-ratio:1.6;background:#1d1a17;border-radius:50%}
+.band{padding:100px clamp(20px,5vw,72px);max-width:1200px;margin:auto}
+h2{font:600 clamp(32px,4.5vw,58px)/1.1 "Playfair Display";margin-bottom:12px}
+.lead{color:var(--mute);max-width:52ch;margin-bottom:48px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.dish{background:#fff;padding:30px;border-radius:6px;box-shadow:0 1px 0 #0000000d,0 12px 30px #0000000a;transition:transform .25s,box-shadow .25s;cursor:default}
+.dish:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0000001a}
+.dish .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--basil);font-weight:700}
+.dish h3{font:600 24px "Playfair Display";margin:8px 0}
+.dish p{color:var(--mute);font-size:15px;margin-bottom:16px}
+.dish b{font:700 20px Manrope,sans-serif;color:var(--chili)}
+.story{background:var(--ink);color:var(--paper);border-radius:8px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story h2{margin:0}.story p{color:#c9c1b6}
+.story ul{list-style:none;display:grid;gap:16px}
+.story li{border-top:1px solid #ffffff22;padding-top:14px;display:flex;justify-content:space-between;font-size:17px}
+.story li span{color:var(--chili);font-weight:700}
+.visit{text-align:center;padding:110px 20px}
+.visit p{color:var(--mute);margin:10px 0 30px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:28px;border-top:1px solid #0000001a}
+.reveal{opacity:0;translate:0 28px;transition:opacity .8s,translate .8s}.reveal.in{opacity:1;translate:0 0}
+@media(max-width:860px){nav{display:none}.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.story{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Dumpling House</a>
+  <nav aria-label="Основная"><a href="#menu">Меню</a><a href="#story">О нас</a><a href="#visit">Адрес</a></nav>
+  <a class="btn" href="#visit" style="padding:11px 24px">Столик</a>
+</header>
+<main id="top">
+<section class="hero">
+  <div>
+    <h1>Take a taste.<br>Come <em>join</em> us.</h1>
+    <p>Жизнь бесконечно вкусна. Лепим вручную каждое утро, подаём горячими, с хрустящим чили и свежим базиликом.</p>
+    <a class="btn" href="#menu">Смотреть меню</a>
+  </div>
+  <div class="plate" role="img" aria-label="Миска с пельменями, палочки и соус">
+    <div class="bowl"></div>
+    <div class="dumpling d1"></div><div class="dumpling d2"></div><div class="dumpling d3"></div><div class="dumpling d4"></div>
+    <div class="sticks"><i></i><i></i></div>
+    <div class="sauce"></div>
+    <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div>
+  </div>
+</section>
+
+<section class="band" id="menu">
+  <h2 class="reveal">Сегодня в меню</h2>
+  <p class="lead reveal">Четыре начинки, которые мы не меняем годами, и одна сезонная.</p>
+  <div class="menu">
+    <article class="dish reveal"><span class="tag">Классика</span><h3>Свинина и имбирь</h3><p>Сочная начинка, бульон внутри, кунжут сверху.</p><b>480 ₽</b></article>
+    <article class="dish reveal"><span class="tag">Хит</span><h3>Креветка и чили</h3><p>Тонкое тесто, острое масло, зелёный лук.</p><b>590 ₽</b></article>
+    <article class="dish reveal"><span class="tag">Веган</span><h3>Грибы и тофу</h3><p>Шиитаке, соевый соус и копчёная паприка.</p><b>430 ₽</b></article>
+    <article class="dish reveal"><span class="tag">Сезон</span><h3>Тыква и базилик</h3><p>Сладкая тыква, кедровый орех, сливочный соус.</p><b>450 ₽</b></article>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="story reveal">
+    <div><h2>Лепим руками, а не по шаблону</h2><p>В каждой порции 14 складок, как у нашей бабушки. Тесто раскатываем утром, мясо рубим ножом, соусы варим сами.</p></div>
+    <ul><li>Складок на пельмене <span>14</span></li><li>Часов от теста до стола <span>3</span></li><li>Рецептов в меню <span>5</span></li></ul>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <h2 class="reveal">Come join us</h2>
+  <p class="reveal">Ежедневно с 11:00 до 23:00 · ул. Примерная, 12</p>
+  <a class="btn reveal" href="mailto:hello@example.com?subject=Столик">Забронировать столик</a>
+</section>
+</main>
+<footer>© 2026 Dumpling House — демо-страница, вымышленное заведение.</footer>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
